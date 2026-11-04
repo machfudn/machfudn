@@ -37,9 +37,9 @@
   </a>
   <a href="https://github.com/machfudn">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.aputzetn.workers.dev/api/top-langs/?username=machfudn&layout=compact&theme=react&langs_count=6&hide=html,css,scss,less,blade,svelte,tex,bibtex%20style,nunjucks,cmake,makefile,dockerfile,vue,shell,powershell,coffeescript" />
-      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.aputzetn.workers.dev/api/top-langs/?username=machfudn&layout=compact&theme=default&langs_count=6&hide=html,css,scss,less,blade,svelte,tex,bibtex%20style,nunjucks,cmake,makefile,dockerfile,vue,shell,powershell,coffeescript" />
-      <img height="160" src="https://github-readme-stats.aputzetn.workers.dev/api/top-langs/?username=machfudn&layout=compact&theme=default&langs_count=6&hide=html,css,scss,less,blade,svelte,tex,bibtex%20style,nunjucks,cmake,makefile,dockerfile,vue,shell,powershell,coffeescript" alt="Top Languages" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.aputzetn.workers.dev/api/top-langs/?username=machfudn&layout=compact&theme=react&langs_count=6&hide=html%2Ccss%2Cscss%2Cless%2Cblade%2Csvelte%2Ctex%2Cbibtex%20style%2Cnunjucks%2Ccmake%2Cmakefile%2Cdockerfile%2Cvue%2Cshell%2Cpowershell%2Ccoffeescript%2Cmarkdown%2Cjson%2Cyaml%2Cxml%2Ctoml%2Csql%2Cbatchfile" />
+      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.aputzetn.workers.dev/api/top-langs/?username=machfudn&layout=compact&theme=default&langs_count=6&hide=html%2Ccss%2Cscss%2Cless%2Cblade%2Csvelte%2Ctex%2Cbibtex%20style%2Cnunjucks%2Ccmake%2Cmakefile%2Cdockerfile%2Cvue%2Cshell%2Cpowershell%2Ccoffeescript%2Cmarkdown%2Cjson%2Cyaml%2Cxml%2Ctoml%2Csql%2Cbatchfile" />
+      <img height="160" src="https://github-readme-stats.aputzetn.workers.dev/api/top-langs/?username=machfudn&layout=compact&theme=default&langs_count=6&hide=html%2Ccss%2Cscss%2Cless%2Cblade%2Csvelte%2Ctex%2Cbibtex%20style%2Cnunjucks%2Ccmake%2Cmakefile%2Cdockerfile%2Cvue%2Cshell%2Cpowershell%2Ccoffeescript%2Cmarkdown%2Cjson%2Cyaml%2Cxml%2Ctoml%2Csql%2Cbatchfile" alt="Top Languages" />
     </picture>
   </a>
 </p>
