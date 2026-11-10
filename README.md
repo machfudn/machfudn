@@ -47,9 +47,9 @@
 <p align="center">
   <a href="https://github.com/machfudn">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=machfudn&theme=react" />
-      <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=machfudn&theme=default" />
-      <img height="160" src="https://streak-stats.demolab.com/?user=machfudn&theme=default" alt="Machfudin's Streak Stats" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.aputzetn.workers.dev/api/streak?user=machfudn&theme=react" />
+      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.aputzetn.workers.dev/api/streak?user=machfudn&theme=default" />
+      <img height="160" src="https://github-readme-stats.aputzetn.workers.dev/api/streak?user=machfudn&theme=default" alt="Machfudin's Streak Stats" />
     </picture>
   </a>
 </p>
