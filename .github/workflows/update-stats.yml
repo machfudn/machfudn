@@ -1,0 +1,98 @@
+name: Update Profile Stats SVGs
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-stats.yml"
+
+permissions:
+  contents: write
+
+env:
+  TARGET_BRANCH: svg-cards
+  OUTPUT_DIR: profile-cards
+  BASE_URL: https://github-readme-stats.aputzetn.workers.dev
+
+jobs:
+  update-cards:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare target branch (default or external)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
+          if [ "$TARGET_BRANCH" = "$DEFAULT_BRANCH" ] || [ "$TARGET_BRANCH" = "main" ] || [ "$TARGET_BRANCH" = "master" ]; then
+            echo "Using default/standard branch: $TARGET_BRANCH"
+            git checkout "$TARGET_BRANCH"
+            git pull --rebase origin "$TARGET_BRANCH"
+          else
+            echo "Using external branch: $TARGET_BRANCH"
+            if git fetch origin "$TARGET_BRANCH:$TARGET_BRANCH" >/dev/null 2>&1; then
+              git checkout "$TARGET_BRANCH"
+            else
+              git checkout --orphan "$TARGET_BRANCH"
+              git rm -rf --cached . >/dev/null 2>&1 || true
+            fi
+          fi
+
+      - name: Fetch latest SVGs with if/else safety guard
+        run: |
+          if [ "$OUTPUT_DIR" != "." ]; then
+            mkdir -p "$OUTPUT_DIR"
+          fi
+          HIDE_LANGS="html%2Ccss%2Cscss%2Cless%2Cblade%2Csvelte%2Ctex%2Cbibtex%20style%2Cnunjucks%2Ccmake%2Cmakefile%2Cdockerfile%2Cvue%2Cshell%2Cpowershell%2Ccoffeescript%2Cmarkdown%2Cjson%2Cyaml%2Cxml%2Ctoml%2Csql%2Cbatchfile"
+
+          fetch_svg() {
+            local url="$1"
+            local dest="$2"
+            local tmp="${dest}.tmp"
+            if curl -fsSL "$url" -o "$tmp" \
+              && grep -q "<svg" "$tmp" \
+              && ! grep -q "Something went wrong!" "$tmp"; then
+              mv "$tmp" "$dest"
+            else
+              rm -f "$tmp"
+              echo "Fallback: kept existing healthy $dest"
+            fi
+          }
+
+          dest_path() {
+            local file="$1"
+            if [ "$OUTPUT_DIR" = "." ] || [ -z "$OUTPUT_DIR" ]; then
+              echo "$file"
+            else
+              echo "${OUTPUT_DIR}/${file}"
+            fi
+          }
+
+          fetch_svg "${BASE_URL}/api?username=machfudn&show_icons=true&theme=react&include_all_commits=true" "$(dest_path stats-dark.svg)"
+          fetch_svg "${BASE_URL}/api?username=machfudn&show_icons=true&theme=default&include_all_commits=true" "$(dest_path stats-light.svg)"
+
+          fetch_svg "${BASE_URL}/api/top-langs?username=machfudn&layout=compact&theme=react&langs_count=6&hide=${HIDE_LANGS}" "$(dest_path top-langs-dark.svg)"
+          fetch_svg "${BASE_URL}/api/top-langs?username=machfudn&layout=compact&theme=default&langs_count=6&hide=${HIDE_LANGS}" "$(dest_path top-langs-light.svg)"
+
+          fetch_svg "${BASE_URL}/api/streak?username=machfudn&timezone=Asia/Jakarta&short_numbers=true&theme=react" "$(dest_path streak-dark.svg)"
+          fetch_svg "${BASE_URL}/api/streak?username=machfudn&timezone=Asia/Jakarta&short_numbers=true&theme=default" "$(dest_path streak-light.svg)"
+
+      - name: Commit and push updated SVGs
+        run: |
+          if [ "$OUTPUT_DIR" = "." ] || [ -z "$OUTPUT_DIR" ]; then
+            git add -f ./*.svg
+          else
+            git add -f "${OUTPUT_DIR}"/*.svg
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update profile stats SVGs"
+            git push origin "$TARGET_BRANCH"
+          fi
