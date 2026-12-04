@@ -155,7 +155,7 @@
               font-style='normal'
               style='opacity: 0; animation: fadein 0.5s linear forwards 0.9s'
             >
-              Nov 23 - Dec 3
+              Nov 23 - Dec 4
             </text>
           </g>
           <g mask='url(#mask_out_ring_behind_fire)'>
@@ -195,7 +195,7 @@
               font-style='normal'
               style='animation: currstreak 0.6s linear forwards'
             >
-              11
+              12
             </text>
           </g>
         </g>
