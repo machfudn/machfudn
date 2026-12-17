@@ -22,8 +22,57 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=#2f80ed&color_dots=#ebedf0,#9ecae9,#6baed6,#3182bd,#2f80ed&color_dot_border=#d0d7de
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#61dafb&color_dots=#161b22,#1b4b5a,#23748a,#38a8c7,#61dafb&color_dot_border=#30363d
+
+      - name: Wrap SVGs in themed card frame
+        run: |
+          python3 - <<'EOF'
+          import re
+          from pathlib import Path
+
+          THEMES = {
+              "dist/github-contribution-grid-snake.svg": ("#fffefe", "#e4e2e2"),
+              "dist/github-contribution-grid-snake-dark.svg": ("#20232a", "#30363d"),
+          }
+          PAD = 16
+
+          for path_str, (bg, border) in THEMES.items():
+              p = Path(path_str)
+              svg = p.read_text(encoding="utf-8")
+
+              m = re.search(r'<svg([^>]*)>(.*)</svg>', svg, re.DOTALL)
+              if not m:
+                  continue
+              attrs, inner = m.group(1), m.group(2)
+
+              vb = re.search(r'viewBox="([^"]+)"', attrs)
+              if vb:
+                  parts = [float(x) for x in vb.group(1).split()]
+                  vx, vy, vw, vh = parts[0], parts[1], parts[2], parts[3]
+              else:
+                  w_m = re.search(r'width="([0-9.]+)"', attrs)
+                  h_m = re.search(r'height="([0-9.]+)"', attrs)
+                  vx, vy = 0.0, 0.0
+                  vw = float(w_m.group(1)) if w_m else 880.0
+                  vh = float(h_m.group(1)) if h_m else 192.0
+
+              new_w = vw + PAD * 2
+              new_h = vh + PAD * 2
+
+              new_attrs = re.sub(r'viewBox="[^"]+"', f'viewBox="0 0 {new_w:g} {new_h:g}"', attrs)
+              if 'viewBox=' not in new_attrs:
+                  new_attrs += f' viewBox="0 0 {new_w:g} {new_h:g}"'
+              new_attrs = re.sub(r'width="[^"]+"', f'width="{new_w:g}"', new_attrs)
+              new_attrs = re.sub(r'height="[^"]+"', f'height="{new_h:g}"', new_attrs)
+
+              card = (
+                  f'<rect x="0.5" y="0.5" width="{new_w - 1:g}" height="{new_h - 1:g}" '
+                  f'rx="4.5" fill="{bg}" stroke="{border}" stroke-width="1"/>'
+              )
+              wrapped = f'<svg{new_attrs}>{card}<g transform="translate({PAD - vx:g}, {PAD - vy:g})">{inner}</g></svg>'
+              p.write_text(wrapped, encoding="utf-8")
+          EOF
 
       - name: Push github-contribution-grid-snake.svg to the output branch
         uses: crazy-max/ghaction-github-pages@v4
