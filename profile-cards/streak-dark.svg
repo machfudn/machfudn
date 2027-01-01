@@ -84,7 +84,7 @@
               font-style='normal'
               style='opacity: 0; animation: fadein 0.5s linear forwards 0.6s'
             >
-              6.9k
+              6.8k
             </text>
           </g>
           <g transform='translate(82.5, 84)'>
@@ -155,7 +155,7 @@
               font-style='normal'
               style='opacity: 0; animation: fadein 0.5s linear forwards 0.9s'
             >
-              Nov 23 - Dec 31
+              Nov 23 - Dec 27
             </text>
           </g>
           <g mask='url(#mask_out_ring_behind_fire)'>
@@ -195,7 +195,7 @@
               font-style='normal'
               style='animation: currstreak 0.6s linear forwards'
             >
-              39
+              35
             </text>
           </g>
         </g>
